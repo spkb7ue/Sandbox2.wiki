@@ -1,4 +1,6 @@
-**Building and Navigating the Code**: CMakelists are provided with the code. BOOST unit testing framework is required to build the unit tests. If you do not have boost installed, just comment the add_directory(tests) line in the root CMakelists.txt. If building in release, on a successful build you will get an include folder with the headers, lib folder with the static library, tests folder with the unit tests and examples folder where there are some worked examples. Documentation for the code (generated using doxygen) can be found in the src_root_directory/html. Start with the file index.html which can be found at src_root_dir/html/index.html
+**Building and Navigating the Code**: CMakelists are provided with the code. BOOST unit testing framework is required to build the unit tests. If you do not have boost installed, just comment the add_directory(tests) line in the root CMakelists.txt. If building in release, on a successful build you will get an include folder with the headers, lib folder with the static library, tests folder with the unit tests and examples folder where there are some worked examples. 
+
+Documentation for the code (generated using doxygen) can be found in the src_root_directory/html. Start with the file index.html which can be found at src_root_dir/html/index.html
 
 **Objective**: To efficiently compute least distance between point and a Mesh. It is assumed that the mesh is made up of triangles.
 
