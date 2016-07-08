@@ -16,7 +16,7 @@
 
 4. Least distance between point and the bounding box (Status: done)
 
-5. Compute the variance of the sample data (triangle vertices) if using OBB. (skipped, I am using AABB)
+5. Compute the variance of the sample data (triangle vertices) if using OBB. (skipped, I am using AABB. Time permitting, I would have definitely gone for OBB.)
 
 6. Generate a BVH starting with computing the bounding volume for the whole mesh and then recursively breaking it down into smaller bounding volumes. (Status: Done with generating a tree. The tree is not balanced yet.)
 
