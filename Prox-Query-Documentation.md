@@ -2,6 +2,8 @@
 
 Documentation for the code (generated using doxygen) can be found in the src_root_directory/html. Start with the file index.html which can be found at src_root_dir/html/index.html
 
+Below is the methodology followed during the software development work over the last week.
+
 **Objective**: To efficiently compute least distance between point and a Mesh. It is assumed that the mesh is made up of triangles.
 
 **Solution Procedure**: A quick literature survey tells me that the fastest way to **sequentially** compute least distance is to partition the soup of triangles into **Bounding Volume Hierarchies** (BVH). The popular bounding volumes are Spheres, Axis Aligned Bounding Boxes (AABB) and Orientated Bounding Boxes (OBB). An abstract algorithm will be as below.
