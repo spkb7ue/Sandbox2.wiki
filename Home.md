@@ -1,10 +1,12 @@
-Objective: To efficiently compute least distance between point and a Mesh. It is assumed that the mesh is made up of triangles.
+**Building and Navigating the Code**: CMakelists are provided with the code. BOOST unit testing framework is required to build the unit tests. If you do not have boost installed, just comment the add_directory(tests) line in the root CMakelists.txt. If building in release, on a successful build you will get an include folder with the headers, lib folder with the static library, tests folder with the unit tests and examples folder where there are some worked examples. Documentation for the code (generated using doxygen) can be found in the src_root_directory/html. Start with the file index.html which can be found at src_root_dir/html/index.html
 
-Solution Procedure: A quick literature survey tells me that the fastest way to **sequentially** compute least distance is to partition the soup of triangles into **Bounding Volume Hierarchies** (BVH). The popular bounding volumes are Spheres, Axis Aligned Bounding Boxes (AABB) and Orientated Bounding Boxes (OBB). An abstract algorithm will be as below.
+**Objective**: To efficiently compute least distance between point and a Mesh. It is assumed that the mesh is made up of triangles.
 
-Algorithm: Partition the Mesh into binary tree, where each node is a bounding box which completely encloses all the bounding boxes of the nodes below it. Balance the tree. If the object is not deformable, Steps 1 and 2 can be done in a preprocessing step and have zero overhead during runtime. Traversing the tree from the root towards the leaves helps in rapidly eliminating large portions of the Mesh as candidates for collision detection. Next compute a fast method to calculate distance between point and the chosen bounding box. This method will be useful in traversing the tree and eliminating portions of the tree. Finally on reaching the leaves, calculate the least distance between the point and a triangle.
+**Solution Procedure**: A quick literature survey tells me that the fastest way to **sequentially** compute least distance is to partition the soup of triangles into **Bounding Volume Hierarchies** (BVH). The popular bounding volumes are Spheres, Axis Aligned Bounding Boxes (AABB) and Orientated Bounding Boxes (OBB). An abstract algorithm will be as below.
 
-An objective break down is below.
+**Algorithm**: Partition the Mesh into binary tree, where each node is a bounding box which completely encloses all the bounding boxes of the nodes below it. Balance the tree. If the object is not deformable, Steps 1 and 2 can be done in a preprocessing step and have zero overhead during runtime. Traversing the tree from the root towards the leaves helps in rapidly eliminating large portions of the Mesh as candidates for collision detection. Next compute a fast method to calculate distance between point and the chosen bounding box. This method will be useful in traversing the tree and eliminating portions of the tree. Finally on reaching the leaves, calculate the least distance between the point and a triangle.
+
+**Objective Breakdown**
 
 1. Vector class for algebraic operations (Status: done)
 
