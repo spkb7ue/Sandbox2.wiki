@@ -10,14 +10,14 @@
 
 1. Vector class for algebraic operations (Status: done)
 
-2. Least distance between point and a triangle (Status: done)
+2. Least distance between point and a triangle (Status: done ,At this stage we have a minimum viable product. Cycling through all the triangles, we can get the least distance, albeit very inefficiently. See class TriMeshProxQueryV1)
 
 3. Compute bounding box for a triangle (Status: done)
 
-4. Least distance between point and the bounding box (Status: done)
+4. Least distance between point and the bounding box (Status: done, Now we can do a quick check with the bounding box first before checking the least distance between point and a triangle which is more expensive. See TriMeshProxQueryV2, This is better than V1 but still requires cycling through all the bounding boxes. The method is at best linear in checking box point collision distance)
 
 5. Compute the variance of the sample data (triangle vertices) if using OBB. (skipped, I am using AABB. Time permitting, I would have definitely gone for OBB.)
 
-6. Generate a BVH starting with computing the bounding volume for the whole mesh and then recursively breaking it down into smaller bounding volumes. (Status: Done with generating a tree. The tree is not balanced yet.)
+6. Generate a BVH starting with computing the bounding volume for the whole mesh and then recursively breaking it down into smaller bounding volumes. (Status: Done with generating a tree. The tree is not balanced yet. This work is on a branch and not on master.)
 
 7. Traversing the hierarchy to find the point at least distance. (In progress)
