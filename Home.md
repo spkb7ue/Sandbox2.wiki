@@ -1,3 +1,14 @@
-Objective: To efficiently compute least distance between point and a Mesh.
-* The Mesh is made up of triangles
-* The Mesh is not deformable
+Objective: To efficiently compute least distance between point and a Mesh. It is assumed that the mesh is made up of triangles.
+
+Solution Procedure: A quick literature survey tells me that the fastest way to **sequentially** compute least distance is to partition the soup of triangles into **Bounding Volume Hierarchies** (BVH). The popular bounding volumes are Spheres, Axis Aligned Bounding Boxes (AABB) and Orientated Bounding Boxes (OBB). An abstract algorithm will be as below.
+
+Algorithm: Partition the Mesh into binary tree, where each node is a bounding box which completely encloses all the bounding boxes of the nodes below it. Balance the tree. If the object is not deformable, Steps 1 and 2 can be done in a preprocessing step and have zero overhead during runtime. Traversing the tree from the root towards the leaves helps in rapidly eliminating large portions of the Mesh as candidates for collision detection. Next compute a fast method to calculate distance between point and the chosen bounding box. This method will be useful in traversing the tree and eliminating portions of the tree. Finally on reaching the leaves, calculate the least distance between the point and a triangle.
+
+An objective break down is below.
+1. Vector class for algebraic operations (Status: done)
+2. Least distance between point and a triangle (Status: done)
+3. Compute bounding box for a triangle (Status: done)
+4. Least distance between point and the bounding box (Status: done)
+5. Compute the variance of the sample data (triangle vertices) if using OBB. (skipped, I am using AABB)
+6. Generate a BVH starting with computing the bounding volume for the whole mesh and then recursively breaking it down into smaller bounding volumes. (Status: Done with generating a tree. The tree is not balanced yet.)
+7. Traversing the hierarchy to find the point at least distance. (In progress)
